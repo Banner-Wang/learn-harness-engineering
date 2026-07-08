@@ -25,13 +25,15 @@ export class DocumentService {
       throw new Error(`File not found: ${filePath}`);
     }
 
-    const filename = path.basename(filePath);
+    const sourceFilename = path.basename(filePath);
     const content = fs.readFileSync(filePath, 'utf-8');
     const stats = fs.statSync(filePath);
+    const id = uuidv4();
+    const filename = `${id}-${sourceFilename}`;
 
     const doc: Document = {
-      id: uuidv4(),
-      title: filename.replace(/\.[^.]+$/, ''),
+      id,
+      title: sourceFilename.replace(/\.[^.]+$/, ''),
       filename,
       importedAt: new Date().toISOString(),
       size: stats.size,
@@ -81,6 +83,11 @@ export class DocumentService {
     if (!doc) return false;
 
     this.persistence.deleteFromDocuments(doc.filename);
+    this.persistence.delete(`content/${id}.txt`);
+    this.persistence.delete(`chunks/${id}.json`);
+    const indexMeta = this.persistence.readJson<Record<string, string[]>>('index-meta.json') ?? {};
+    delete indexMeta[id];
+    this.persistence.writeJson('index-meta.json', indexMeta);
 
     const updated = docs.filter(d => d.id !== id);
     this.persistence.writeJson(DOCUMENTS_META, updated);

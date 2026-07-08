@@ -65,6 +65,14 @@ export class PersistenceService {
     }
   }
 
+  /** Delete any file inside the data directory. */
+  delete(relativePath: string): void {
+    const filePath = path.join(this.dataDir, relativePath);
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  }
+
   /** List all files in a directory. */
   listFiles(relativePath: string): string[] {
     const fullPath = path.join(this.dataDir, relativePath);

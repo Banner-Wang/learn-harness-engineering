@@ -4,6 +4,7 @@ import { IPC_CHANNELS } from '../shared/types';
 const api = {
   documents: {
     list: () => ipcRenderer.invoke(IPC_CHANNELS.LIST_DOCUMENTS),
+    select: () => ipcRenderer.invoke(IPC_CHANNELS.SELECT_DOCUMENTS),
     import: (filePath: string) => ipcRenderer.invoke(IPC_CHANNELS.IMPORT_DOCUMENT, filePath),
     get: (id: string) => ipcRenderer.invoke(IPC_CHANNELS.GET_DOCUMENT, id),
     delete: (id: string) => ipcRenderer.invoke(IPC_CHANNELS.DELETE_DOCUMENT, id),
@@ -16,6 +17,9 @@ const api = {
   qa: {
     ask: (question: string) => ipcRenderer.invoke(IPC_CHANNELS.ASK_QUESTION, question),
     history: () => ipcRenderer.invoke(IPC_CHANNELS.GET_HISTORY),
+  },
+  app: {
+    status: () => ipcRenderer.invoke(IPC_CHANNELS.GET_STATUS),
   },
 };
 

@@ -6,6 +6,7 @@ declare global {
     knowledgeBase: {
       documents: {
         list: () => Promise<import('../shared/types').Document[]>;
+        select: () => Promise<string[]>;
         import: (filePath: string) => Promise<import('../shared/types').Document>;
         get: (id: string) => Promise<import('../shared/types').Document | null>;
         delete: (id: string) => Promise<boolean>;
@@ -18,6 +19,9 @@ declare global {
       qa: {
         ask: (question: string) => Promise<import('../shared/types').QAResponse>;
         history: () => Promise<import('../shared/types').QAHistory[]>;
+      };
+      app: {
+        status: () => Promise<import('../shared/types').AppStatus>;
       };
     };
   }

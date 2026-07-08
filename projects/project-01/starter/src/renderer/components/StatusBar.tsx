@@ -1,5 +1,4 @@
-import React from 'react';
-import { AppStatus } from '../../../shared/types';
+import { AppStatus } from '../../shared/types';
 
 interface Props {
   status: AppStatus;
@@ -17,7 +16,7 @@ export function StatusBar({ status }: Props) {
     <div style={{
       padding: '4px 20px',
       background: '#0f1729',
-      borderTop: '1px solid #0f3460',
+      borderTop: '1px solid #263348',
       display: 'flex',
       alignItems: 'center',
       gap: '16px',
@@ -36,6 +35,7 @@ export function StatusBar({ status }: Props) {
         Index: {status.indexStatus}
       </span>
       <span>Documents: {status.documentsLoaded}</span>
+      {status.dataDir && <span title={status.dataDir}>Data: {status.dataDir}</span>}
       {status.lastActivity && (
         <span>Last activity: {new Date(status.lastActivity).toLocaleTimeString()}</span>
       )}

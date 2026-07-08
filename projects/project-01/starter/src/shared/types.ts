@@ -41,12 +41,14 @@ export interface AppStatus {
   documentsLoaded: number;
   indexStatus: 'idle' | 'indexing' | 'ready' | 'error';
   lastActivity: string;
+  dataDir: string;
 }
 
 /** IPC channel names -- single source of truth. */
 export const IPC_CHANNELS = {
   // Document operations
   LIST_DOCUMENTS: 'documents:list',
+  SELECT_DOCUMENTS: 'documents:select',
   IMPORT_DOCUMENT: 'documents:import',
   GET_DOCUMENT: 'documents:get',
   DELETE_DOCUMENT: 'documents:delete',

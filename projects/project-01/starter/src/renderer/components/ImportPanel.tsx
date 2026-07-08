@@ -1,10 +1,13 @@
-import React from 'react';
-
 interface Props {
   onImport: (filePath: string) => void;
 }
 
 export function ImportPanel({ onImport }: Props) {
+  const handleSelect = async () => {
+    const filePaths = await window.knowledgeBase.documents.select();
+    filePaths.forEach(onImport);
+  };
+
   return (
     <div style={{
       padding: '20px',
@@ -20,15 +23,21 @@ export function ImportPanel({ onImport }: Props) {
         <br />
         Supported: .txt, .md files
       </div>
-      <input
-        type="file"
-        accept=".txt,.md"
-        onChange={e => {
-          const file = e.target.files?.[0];
-          if (file) onImport(file.path);
+      <button
+        onClick={handleSelect}
+        style={{
+          marginTop: '10px',
+          padding: '6px 12px',
+          background: '#2d6cdf',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '4px',
+          cursor: 'pointer',
+          fontSize: '12px',
         }}
-        style={{ marginTop: '10px' }}
-      />
+      >
+        Choose files
+      </button>
     </div>
   );
 }
